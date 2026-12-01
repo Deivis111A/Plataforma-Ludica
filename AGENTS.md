@@ -46,3 +46,5 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (regla B008).
 - En SQLModel, los campos de tipo `list[str]` se declaran con `Field(sa_column=Column(JSON))` y los modelos deben importarse antes de llamar a `SQLModel.metadata.create_all(motor)`.
 - Al cambiar la estructura de las tablas durante el desarrollo local, eliminar `plataforma.db` antes de reiniciar el servidor porque `create_all` no altera tablas existentes.
+- Los campos `datetime` se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
+- Los campos de formulario en rutas de FastAPI se reciben con `Annotated[str, Form()]`, porque Ruff rechaza `Form()` como valor por defecto (regla B008).
