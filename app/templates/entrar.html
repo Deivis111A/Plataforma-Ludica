@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar a clase - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <div class="logo" aria-hidden="true">★</div>
+    <h1>Ingresar a la clase</h1>
+    <p class="subtitulo">Escribe el código de 6 letras y números que te dio tu docente</p>
+  </header>
+
+  <section class="tarjeta">
+    {% if aviso %}
+    <p style="color: var(--coral); font-weight: 700; margin-top: 0;">{{ aviso }}</p>
+    {% endif %}
+    <form method="post" action="/entrar" style="display: grid; gap: 14px; text-align: left;">
+      <label for="codigo" style="font-weight: 700; color: var(--morado);">Código de clase</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        required
+        maxlength="6"
+        placeholder="Ej: ING101"
+        style="padding: 12px 14px; font: inherit; text-transform: uppercase; border: 3px solid var(--turquesa); border-radius: 12px;"
+      >
+      <button type="submit" class="boton boton-principal">Continuar</button>
+    </form>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </nav>
+</main>
+{% endblock %}
