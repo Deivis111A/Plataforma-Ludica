@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ actividad.titulo }} - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor" id="app-juego" data-actividad-id="{{ actividad.id }}">
+  <header class="encabezado" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;">
+    <div>
+      <h1 style="font-size: 1.4rem;">{{ actividad.titulo }}</h1>
+      {% if actividad.descripcion %}
+      <p class="subtitulo" style="margin: 4px 0 0;">{{ actividad.descripcion }}</p>
+      {% endif %}
+    </div>
+    <a class="boton" href="/juego" style="padding: 8px 16px;">Volver</a>
+  </header>
+
+  <section class="tarjeta" id="zona-pregunta" style="text-align: left;">
+    <p id="progreso-pregunta" style="font-weight: 700; color: var(--morado); margin-top: 0;">Cargando preguntas...</p>
+    <h2 id="enunciado-pregunta" style="margin: 8px 0 16px; font-size: 1.2rem;"></h2>
+    <div id="lista-opciones" style="display: grid; gap: 10px;"></div>
+    <p id="retroalimentacion" style="font-weight: 700; min-height: 24px; margin: 16px 0 8px;"></p>
+    <button id="boton-siguiente" class="boton boton-principal" style="width: 100%;" hidden>Siguiente pregunta</button>
+  </section>
+
+  <section class="tarjeta" id="zona-resumen" hidden>
+    <h2 style="color: var(--morado); margin-top: 0;">¡Actividad terminada!</h2>
+    <p id="texto-resultado" style="font-size: 1.15rem; font-weight: 700;"></p>
+    <p id="texto-mecanica" style="font-weight: 700; color: var(--turquesa);"></p>
+    <a class="boton boton-principal" href="/juego">Volver a los niveles</a>
+  </section>
+</main>
+
+<script src="/static/juego.js"></script>
+{% endblock %}
