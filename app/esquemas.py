@@ -152,3 +152,14 @@ class DocenteSalida(BaseModel):
     """Representación pública del docente autenticado."""
 
     usuario: str
+
+
+class FilaReporte(BaseModel):
+    """Resumen de progreso de un niño para el reporte del docente."""
+
+    nino_id: int
+    alias: str
+    avatar: str
+    intentos: int
+    actividades_completadas: int
+    tiempo_juego_segundos: int

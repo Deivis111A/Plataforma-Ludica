@@ -166,3 +166,38 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 
 **Resultado:** Se crearon `app/servicios/seguridad.py`, `app/servicios/docentes.py`, `app/rutas/docente.py` y `app/templates/docente_ingreso.html`, y se actualizaron `app/modelos/__init__.py`, `app/rutas/dependencias.py`, `app/rutas/actividades.py`, `app/rutas/paginas.py`, `app/datos_iniciales.py`, `app/main.py` y `.env.example`. Las 66 pruebas pasaron al primer intento y Ruff no reportó errores.
+
+## Reporte de progreso
+
+**Objetivo:** implementar el reporte de progreso del docente con filtro por alias en `/api/reporte` y `/docente/reporte`.
+
+**Herramienta y modelo:** Antigravity con Gemini 4 Hydrogen (High).
+
+**Prompt:**
+
+```markdown
+## Rol
+Actúa como desarrollador web con experiencia en FastAPI, SQLModel y Jinja2.
+
+## Objetivo
+Implementar el reporte de progreso para el docente: por cada niño, cuántos intentos hizo, cuántas actividades distintas completó y cuánto tiempo jugó, con un filtro por alias.
+
+## Contexto
+Lee AGENTS.md, specs/spec.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/docente.py, app/rutas/paginas.py, app/templates/base.html, app/static/estilos.css, tests/aceptacion/conftest.py y tests/aceptacion/test_reporte.py. Las pruebas son el contrato: si el código y la prueba no coinciden, se corrige el código.
+
+## Restricciones
+- La consulta va en app/servicios/reporte.py; la ruta GET /api/reporte va en app/rutas/docente.py y recibe el docente con la dependencia docente_actual.
+- La página usa la plantilla app/templates/reporte.html, que extiende base.html y reutiliza las clases de estilos.css.
+- No modifiques ningún archivo de la carpeta tests ni requirements.txt.
+
+## Formato de salida
+Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
+
+## Ejemplo
+Si Colibrí Veloz hizo 3 intentos, de 60, 40 y 50 segundos, en 2 actividades distintas, su fila incluye {"alias": "Colibrí Veloz", "intentos": 3, "actividades_completadas": 2, "tiempo_juego_segundos": 150}, y la página muestra 2.5 min. GET /api/reporte?alias=buho devuelve solo la fila de Búho Sabio.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_reporte.py, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+
+**Resultado:** Se crearon `app/servicios/reporte.py` y `app/templates/reporte.html`, y se actualizaron `app/esquemas.py`, `app/rutas/docente.py` y `app/rutas/paginas.py`. Las 71 pruebas pasaron en el primer intento y Ruff no reportó errores.
