@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ingreso docente - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <div class="logo" aria-hidden="true">★</div>
+    <h1>Ingreso del docente</h1>
+    <p class="subtitulo">Inicia sesión para gestionar actividades y consultar el progreso</p>
+  </header>
+
+  <section class="tarjeta">
+    {% if aviso %}
+    <p style="color: var(--coral); font-weight: 700; margin-top: 0;">{{ aviso }}</p>
+    {% endif %}
+    <form method="post" action="/docente/ingreso" style="display: grid; gap: 14px; text-align: left;">
+      <label for="usuario" style="font-weight: 700; color: var(--morado);">Usuario</label>
+      <input
+        id="usuario"
+        name="usuario"
+        type="text"
+        required
+        placeholder="docente"
+        style="padding: 12px 14px; font: inherit; border: 3px solid var(--turquesa); border-radius: 12px;"
+      >
+      <label for="contrasena" style="font-weight: 700; color: var(--morado);">Contraseña</label>
+      <input
+        id="contrasena"
+        name="contrasena"
+        type="password"
+        required
+        style="padding: 12px 14px; font: inherit; border: 3px solid var(--turquesa); border-radius: 12px;"
+      >
+      <button type="submit" class="boton boton-principal">Ingresar</button>
+    </form>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </nav>
+</main>
+{% endblock %}

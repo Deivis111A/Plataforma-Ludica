@@ -139,3 +139,16 @@ class IntentoSalida(BaseModel):
     total: int
     porcentaje: int
     fecha: datetime
+
+
+class DocenteIngresoEntrada(BaseModel):
+    """Credenciales enviadas por el docente para iniciar sesión."""
+
+    usuario: str
+    contrasena: str
+
+
+class DocenteSalida(BaseModel):
+    """Representación pública del docente autenticado."""
+
+    usuario: str
