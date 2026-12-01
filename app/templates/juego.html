@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo %}Juego - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="64" height="64">
+      <div>
+        <h1 style="font-size: 1.45rem;">¡Hola, {{ nino.alias }}!</h1>
+        <p class="subtitulo" style="margin: 4px 0 0;">Elige una actividad para practicar inglés</p>
+      </div>
+    </div>
+    <form method="post" action="/salir">
+      <button type="submit" class="boton" style="padding: 8px 16px;">Salir</button>
+    </form>
+  </header>
+
+  <section class="enlaces">
+    {% for actividad in actividades %}
+    <article class="tarjeta" style="text-align: left;">
+      <h2 style="margin: 0 0 6px; color: var(--morado); font-size: 1.2rem;">Nivel {{ actividad.orden }}: {{ actividad.titulo }}</h2>
+      {% if actividad.descripcion %}
+      <p style="margin: 0 0 12px; color: #5b506e;">{{ actividad.descripcion }}</p>
+      {% endif %}
+      <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}
