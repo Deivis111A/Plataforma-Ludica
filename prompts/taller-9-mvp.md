@@ -91,3 +91,40 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 
 **Resultado:** Se crearon `app/servicios/fechas.py`, `app/servicios/juego.py`, `app/rutas/juego.py`, `app/static/juego.js`, `app/templates/juego.html` y `app/templates/jugar.html`, y se actualizaron `app/modelos/__init__.py`, `app/esquemas.py`, `app/rutas/paginas.py` y `app/main.py`. Las 46 pruebas pasaron en el primer intento y Ruff no reportó errores.
+
+## Regla de la mecánica
+
+**Objetivo:** implementar la mecánica Niveles en `app/servicios/mecanica.py` según `specs/contrato-mecanica.md` y reflejar su estado en `/juego`, `/juego/{id}` y `/api/progreso`.
+
+**Herramienta y modelo:** Antigravity con Gemini 4 Hydrogen (High).
+
+**Prompt:**
+
+```markdown
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI, SQLModel y reglas de juegos educativos.
+
+## Objetivo
+Implementar la regla de la mecánica del proyecto, descrita en specs/contrato-mecanica.md, y mostrar su estado al niño en las pantallas del juego.
+
+## Contexto
+Lee AGENTS.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/modelos/__init__.py, app/datos_iniciales.py, app/servicios/fechas.py, app/servicios/juego.py, app/rutas/juego.py, app/rutas/paginas.py, app/templates/juego.html, app/templates/jugar.html, app/static/juego.js, tests/aceptacion/conftest.py y el archivo tests/aceptacion/test_mecanica_*.py del proyecto. La prueba es el contrato: si el código y la prueba no coinciden, se corrige el código.
+
+## Restricciones
+- La regla va en un archivo nuevo app/servicios/mecanica.py, con los nombres exactos del contrato. Las funciones que calculan la regla no dependen de FastAPI.
+- app/servicios/mecanica.py define siempre al_registrar_intento(sesion, nino_id) y progreso(sesion, nino_id). POST /api/intentos llama a al_registrar_intento después de guardar el intento. GET /api/progreso, en app/rutas/juego.py, devuelve progreso para el niño de la sesión, o 401 sin sesión.
+- Si el contrato define modelos nuevos, se agregan en app/modelos/__init__.py. Si define endpoints adicionales, van en un router propio registrado en app/main.py.
+- Las pantallas se modifican como indica la sección Pantallas del contrato, sin cambiar las rutas de las páginas. Lo que el niño ve de la mecánica se obtiene de progreso o de los endpoints del contrato.
+- No modifiques ningún archivo de la carpeta tests, specs/contrato-mecanica.md ni requirements.txt.
+
+## Formato de salida
+Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
+
+## Ejemplo
+Con la mecánica Niveles, niveles_abiertos(sesion, nino_id) devuelve [1] sin intentos, y tras un intento de 4 sobre 5 (80 %) en el nivel 1 devuelve [1, 2]; con 3 sobre 5 (60 %) mantiene [1], y un nivel abierto no se vuelve a cerrar.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluida la prueba de la mecánica, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+
+**Resultado:** Se implementó `app/servicios/mecanica.py` (`UMBRAL = 80`, `niveles_abiertos`, `al_registrar_intento`, `progreso`), el endpoint `GET /api/progreso` en `app/rutas/juego.py` y las vistas `/juego` y `/juego/{id}` bloqueando los niveles cerrados. Las 54 pruebas pasaron en el primer intento y Ruff finalizó sin errores.

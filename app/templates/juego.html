@@ -24,7 +24,11 @@
       {% if actividad.descripcion %}
       <p style="margin: 0 0 12px; color: #5b506e;">{{ actividad.descripcion }}</p>
       {% endif %}
+      {% if actividad.orden in niveles_abiertos %}
       <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+      {% else %}
+      <p style="margin: 0; font-weight: 700; color: var(--coral);">Nivel cerrado</p>
+      {% endif %}
     </article>
     {% endfor %}
   </section>

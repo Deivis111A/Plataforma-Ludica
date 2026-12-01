@@ -13,6 +13,7 @@ from app.modelos import Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -106,10 +107,11 @@ def pagina_juego(request: Request, sesion: SesionDep):
     if nino is None:
         return RedirectResponse(url="/entrar", status_code=303)
     actividades = servicio_actividades.listar_actividades(sesion)
+    abiertos = servicio_mecanica.niveles_abiertos(sesion, nino.id)
     return plantillas.TemplateResponse(
         request,
         "juego.html",
-        {"nino": nino, "actividades": actividades},
+        {"nino": nino, "actividades": actividades, "niveles_abiertos": abiertos},
     )
 
 
@@ -119,6 +121,11 @@ def pagina_jugar_actividad(actividad_id: int, request: Request, sesion: SesionDe
     nino = _nino_en_sesion(request, sesion)
     if nino is None:
         return RedirectResponse(url="/entrar", status_code=303)
+    actividades = servicio_actividades.listar_actividades(sesion)
+    objetivo = next((a for a in actividades if a.id == actividad_id), None)
+    abiertos = servicio_mecanica.niveles_abiertos(sesion, nino.id)
+    if objetivo is None or objetivo.orden not in abiertos:
+        return RedirectResponse(url="/juego", status_code=303)
     actividad = servicio_juego.obtener_actividad_para_jugar(sesion, actividad_id)
     if actividad is None:
         return RedirectResponse(url="/juego", status_code=303)

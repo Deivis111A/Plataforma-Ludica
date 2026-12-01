@@ -11,6 +11,7 @@
   const zonaPregunta = document.getElementById("zona-pregunta");
   const zonaResumen = document.getElementById("zona-resumen");
   const resultadoEl = document.getElementById("texto-resultado");
+  const mecanicaEl = document.getElementById("texto-mecanica");
 
   let preguntas = [];
   let indice = 0;
@@ -72,10 +73,19 @@
       }),
     });
     const intento = await resp.json();
+    const progResp = await fetch("/api/progreso");
+    const prog = await progResp.json();
 
     zonaPregunta.hidden = true;
     zonaResumen.hidden = false;
     resultadoEl.textContent = `Obtuviste ${intento.aciertos} de ${intento.total} aciertos (${intento.porcentaje} %).`;
+    if (mecanicaEl) {
+      if (intento.porcentaje >= 80) {
+        mecanicaEl.textContent = `¡Genial! Niveles abiertos: ${(prog.niveles_abiertos || []).join(", ")}.`;
+      } else {
+        mecanicaEl.textContent = "Necesitas al menos 80 % para abrir el siguiente nivel.";
+      }
+    }
   }
 
   siguienteBtn.addEventListener("click", () => {
