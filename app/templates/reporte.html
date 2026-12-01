@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de progreso - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor" style="max-width: 720px;">
+  <header class="encabezado" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;">
+    <div>
+      <h1 style="font-size: 1.5rem;">Reporte de progreso</h1>
+      <p class="subtitulo" style="margin: 4px 0 0;">Avance acumulado por estudiante en el curso Inglés</p>
+    </div>
+    <form method="post" action="/docente/salir">
+      <button type="submit" class="boton" style="padding: 8px 16px;">Salir</button>
+    </form>
+  </header>
+
+  <section class="tarjeta" style="text-align: left; margin-bottom: 16px;">
+    <form method="get" action="/docente/reporte" style="display: flex; gap: 10px; align-items: center;">
+      <input
+        name="alias"
+        type="text"
+        value="{{ alias }}"
+        placeholder="Buscar por alias..."
+        style="flex: 1; padding: 10px 12px; font: inherit; border: 3px solid var(--turquesa); border-radius: 12px;"
+      >
+      <button type="submit" class="boton boton-principal" style="padding: 10px 18px;">Buscar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta" style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--turquesa); color: var(--morado);">
+          <th style="padding: 10px 8px;">Avatar</th>
+          <th style="padding: 10px 8px;">Alias</th>
+          <th style="padding: 10px 8px;">Intentos</th>
+          <th style="padding: 10px 8px;">Actividades completadas</th>
+          <th style="padding: 10px 8px;">Tiempo de juego</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fila in filas %}
+        <tr style="border-bottom: 1px solid #eee;">
+          <td style="padding: 8px;"><img src="/static/avatares/{{ fila.avatar }}.svg" alt="{{ fila.avatar }}" width="36" height="36"></td>
+          <td style="padding: 8px; font-weight: 700;">{{ fila.alias }}</td>
+          <td style="padding: 8px;">{{ fila.intentos }}</td>
+          <td style="padding: 8px;">{{ fila.actividades_completadas }}</td>
+          <td style="padding: 8px;">{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }} min</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

@@ -2,9 +2,10 @@
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
 
-from app.esquemas import DocenteIngresoEntrada, DocenteSalida
-from app.rutas.dependencias import SesionDep
+from app.esquemas import DocenteIngresoEntrada, DocenteSalida, FilaReporte
+from app.rutas.dependencias import DocenteActualDep, SesionDep
 from app.servicios import docentes as servicio_docentes
+from app.servicios import reporte as servicio_reporte
 
 router = APIRouter(tags=["Docente"])
 
@@ -26,3 +27,14 @@ def salida_docente(request: Request) -> Response:
     """Cierra la sesión del docente."""
     request.session.pop("docente_id", None)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/api/reporte", response_model=list[FilaReporte])
+def obtener_reporte(
+    docente: DocenteActualDep,
+    sesion: SesionDep,
+    alias: str | None = None,
+) -> list[FilaReporte]:
+    """Devuelve el resumen de progreso de los niños de la clase."""
+    _ = docente
+    return servicio_reporte.generar_reporte(sesion, alias)
