@@ -43,3 +43,6 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 ## Lecciones aprendidas
 
 - Cada vez que el agente se equivoque, escribir aquí la regla.
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (regla B008).
+- En SQLModel, los campos de tipo `list[str]` se declaran con `Field(sa_column=Column(JSON))` y los modelos deben importarse antes de llamar a `SQLModel.metadata.create_all(motor)`.
+- Al cambiar la estructura de las tablas durante el desarrollo local, eliminar `plataforma.db` antes de reiniciar el servidor porque `create_all` no altera tablas existentes.
