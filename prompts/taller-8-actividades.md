@@ -48,3 +48,50 @@ Las seis historias tienen al menos dos criterios cada una y ningún criterio usa
 ```
 
 **Resultado:** Se redactó `specs/spec.md` con las seis historias H1 a H6 adaptadas al curso Inglés y la mecánica Niveles (nivel 1 siempre abierto, umbral de 80 % para desbloquear el siguiente nivel, sin volver a cerrarlo), los requisitos funcionales y no funcionales, casos límite, fuera de alcance y las 3 dudas abiertas con su supuesto correspondiente. No hubo que corregir criterios después de contrastarlos con `specs/respuestas-cliente.md`.
+
+## Modelo de datos
+
+**Objetivo:** crear los modelos, `app/db.py` y el diagrama entidad-relación.
+
+**Herramienta y modelo:** Antigravity con Gemini 4 Hydrogen (High).
+
+**Prompt:**
+
+```markdown
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI y SQLModel.
+
+## Objetivo
+Crear el modelo de datos del MVP y la conexión con la base de datos:
+1. En app/modelos/__init__.py, los modelos de tabla Clase, Nino, Actividad, Pregunta e Intento, con los campos del contrato.
+2. En app/db.py, la variable motor, la función crear_tablas() y la dependencia obtener_sesion(), que entrega una sesión por petición.
+3. En app/main.py, un ciclo de vida (lifespan) que llame a crear_tablas() al iniciar la aplicación.
+4. En specs/plan.md, el diagrama entidad-relación en Mermaid, dentro de la sección Modelo de datos.
+
+## Contexto
+Lee AGENTS.md, specs/spec.md, specs/plan.md y app/main.py.
+Contrato de datos:
+- Clase: id, nombre, codigo (texto de 6 caracteres, único).
+- Nino: id, alias, avatar, clase_id (clave foránea a Clase).
+- Actividad: id, titulo, descripcion (texto opcional, vacío por defecto), orden (entero).
+- Pregunta: id, enunciado, opciones (lista de textos), respuesta_correcta, actividad_id (clave foránea a Actividad).
+- Intento: id, nino_id, actividad_id, aciertos, total, duracion_segundos, fecha (fecha y hora).
+
+## Restricciones
+- Usa exactamente los nombres de clases y campos del contrato.
+- Guarda opciones en una columna JSON.
+- La URL de la base de datos se lee de la variable de entorno DATABASE_URL, con el valor por defecto sqlite:///./plataforma.db.
+- No agregues dependencias: sqlmodel ya está en requirements.txt.
+- No crees endpoints ni modifiques las pruebas.
+
+## Formato de salida
+Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
+
+## Ejemplo
+Pregunta(enunciado="¿Cómo se dice 'rojo' en inglés?", opciones=["Blue", "Red", "Green"], respuesta_correcta="Red", actividad_id=1)
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas existentes, ruff check . no reporta errores y el comando python -c "import app.main" termina sin errores. No dejes ningún servidor en ejecución. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+
+**Resultado:** Se crearon los cinco modelos SQLModel (`Clase`, `Nino`, `Actividad`, `Pregunta` con columna `JSON`, e `Intento`) en `app/modelos/__init__.py`, la configuración del motor y `crear_tablas()` / `obtener_sesion()` en `app/db.py`, el `lifespan` en `app/main.py` y el diagrama `erDiagram` en `specs/plan.md`. Se verificó la generación de las 5 sentencias `CREATE TABLE` con `echo=True`, `pytest -v` y `ruff check .` sin errores.
